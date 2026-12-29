@@ -69,19 +69,125 @@ com.FatecMania.Order
     └── exceptions
         ├── DatabaseException
         └── ResourceNotFoundException
-Endpoints da APIBase URL local: http://localhost:8080Users (/users)MétodoRotaDescriçãoGET/usersLista todos os usuáriosGET/users/{id}Busca um usuário por IDPOST/usersCadastra um novo usuário (retorna 201 Created com header Location)PUT/users/{id}Atualiza os dados de um usuárioDELETE/users/{id}Remove um usuário por ID (retorna 204 No Content)Orders (/orders)MétodoRotaDescriçãoGET/ordersLista todos os pedidos (com cliente, itens e pagamento)GET/orders/{id}Busca um pedido por IDProducts (/products)MétodoRotaDescriçãoGET/productsLista todos os produtos (com suas categorias)GET/products/{id}Busca um produto por IDCategories (/categories)MétodoRotaDescriçãoGET/categoriesLista todas as categoriasGET/categories/{id}Busca uma categoria por IDTratamento de exceçõesErros de negócio e integridade são capturados globalmente por ResourceExceptionHandler e retornados no formato StandardError:ResourceNotFoundException → HTTP 404 Not Found ("Resource not found")DatabaseException → HTTP 400 Bad Request ("Database error")Como executarClone o repositório:Bashgit clone git@github.com:Bex30/Order-Management-API.git
+
+```
+
+## Endpoints da API
+
+Base URL local: `http://localhost:8080`
+
+### Users (`/users`)
+
+| Método | Rota | Descrição |
+| --- | --- | --- |
+| `GET` | `/users` | Lista todos os usuários |
+| `GET` | `/users/{id}` | Busca um usuário por ID |
+| `POST` | `/users` | Cadastra um novo usuário (retorna `201 Created` com header `Location`) |
+| `PUT` | `/users/{id}` | Atualiza os dados de um usuário |
+| `DELETE` | `/users/{id}` | Remove um usuário por ID (retorna `204 No Content`) |
+
+### Orders (`/orders`)
+
+| Método | Rota | Descrição |
+| --- | --- | --- |
+| `GET` | `/orders` | Lista todos os pedidos (com cliente, itens e pagamento) |
+| `GET` | `/orders/{id}` | Busca um pedido por ID |
+
+### Products (`/products`)
+
+| Método | Rota | Descrição |
+| --- | --- | --- |
+| `GET` | `/products` | Lista todos os produtos (com suas categorias) |
+| `GET` | `/products/{id}` | Busca um produto por ID |
+
+### Categories (`/categories`)
+
+| Método | Rota | Descrição |
+| --- | --- | --- |
+| `GET` | `/categories` | Lista todas as categorias |
+| `GET` | `/categories/{id}` | Busca uma categoria por ID |
+
+## Tratamento de exceções
+
+Erros de negócio e integridade são capturados globalmente por `ResourceExceptionHandler` e retornados no formato `StandardError`:
+
+* **`ResourceNotFoundException`** → HTTP `404 Not Found` (`"Resource not found"`)
+* **`DatabaseException`** → HTTP `400 Bad Request` (`"Database error"`)
+
+## Como executar
+
+1. Clone o repositório:
+```bash
+git clone git@github.com:Bex30/Order-Management-API.git
 cd Order-Management-API
-Execute a aplicação usando o Maven Wrapper:Linux / macOS:Bash./mvnw spring-boot:run
-Windows:DOSmvnw.cmd spring-boot:run
-(Ou execute diretamente a classe OrderApplication pela sua IDE.)A aplicação sobe por padrão com o perfil test (spring.profiles.active=test), que cria as tabelas automaticamente e executa o TestConfig populando 2 usuários, 3 categorias, 5 produtos, 3 pedidos, 4 itens de pedido e 1 pagamento.Testando a APIPostmanCom o servidor rodando em http://localhost:8080, teste as rotas listadas acima.Exemplo de body JSON para POST /users:{
+
+```
+
+
+2. Execute a aplicação usando o Maven Wrapper:
+* **Linux / macOS:**
+```bash
+./mvnw spring-boot:run
+
+```
+
+
+* **Windows:**
+```cmd
+mvnw.cmd spring-boot:run
+
+```
+
+
+
+
+*(Ou execute diretamente a classe `OrderApplication` pela sua IDE.)*
+
+A aplicação sobe por padrão com o perfil **`test`** (`spring.profiles.active=test`), que cria as tabelas automaticamente e executa o `TestConfig` populando **2 usuários**, **3 categorias**, **5 produtos**, **3 pedidos**, **4 itens de pedido** e **1 pagamento**.
+
+## Testando a API
+
+### Postman
+
+Com o servidor rodando em `http://localhost:8080`, teste as rotas listadas acima.
+
+Exemplo de body JSON para **`POST /users`**:
+
+```json
+{
   "name": "Bob Brown",
   "email": "bob@gmail.com",
   "phone": "977557755",
   "password": "123456"
 }
-Exemplo de body JSON para PUT /users/{id}:{
+
+```
+
+Exemplo de body JSON para **`PUT /users/{id}`**:
+
+```json
+{
   "name": "Bob Green",
   "email": "bob@gmail.com",
   "phone": "977557755"
 }
-H2 ConsolePara inspecionar o banco em memória e as consultas SQL geradas pelo Hibernate:Acesse: http://localhost:8080/h2-consolePreencha os dados de conexão:JDBC URL: jdbc:h2:mem:testdbUser Name: saPassword: (deixe em branco)Clique em Connect.
+
+```
+
+### H2 Console
+
+Para inspecionar o banco em memória e as consultas SQL geradas pelo Hibernate:
+
+1. Acesse: `http://localhost:8080/h2-console`
+2. Preencha os dados de conexão:
+* **JDBC URL:** `jdbc:h2:mem:testdb`
+* **User Name:** `sa`
+* **Password:** *(deixe em branco)*
+
+
+3. Clique em **Connect**.
+
+
+---
+
+**Status:** Projeto desenvolvido para consolidação de conhecimentos em Java Back-end, Spring Boot, APIs REST e JPA/Hibernate.
