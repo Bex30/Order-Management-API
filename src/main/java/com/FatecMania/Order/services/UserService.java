@@ -2,8 +2,11 @@ package com.FatecMania.Order.services;
 
 import com.FatecMania.Order.entities.User;
 import com.FatecMania.Order.repositories.UserRepository;
+import com.FatecMania.Order.services.exceptions.DatabaseException;
 import com.FatecMania.Order.services.exceptions.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -28,10 +31,19 @@ public class UserService {
         return repository.save(obj); //o save ja retorna o objeto salvo
     }
 
-    public void delete(Long id){
-        repository.deleteById(id);
+    public void delete(Long id) {
+        try {
+            if (repository.existsById(id)) {
+                repository.deleteById(id);
+            } else {
+                throw new ResourceNotFoundException(id);
+            }
+        } catch (EmptyResultDataAccessException e){
+            throw new ResourceNotFoundException(id);
+        } catch (DataIntegrityViolationException e){
+            throw new DatabaseException(e.getMessage());
+        }
     }
-
     public User update(Long id, User obj){
         User entity = repository.getReferenceById(id); //melhor que o findById nesse caso, pois não precisa buscar no banco, apenas ter a referencia
         updateData(entity, obj);
